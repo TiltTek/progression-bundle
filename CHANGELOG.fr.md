@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=b23a58fa2f33d2098c9829d83bafbb2ccb30496f0d242bd66b8ebc74ce9a8d9f -->
+<!-- phil-dev source-sha256=f56c31ebb83e8797d4a81c1825c8b1636cad2ec8ced68eb0763245d16c776e8a -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,28 @@
 Tous les changements notables de `tilttek/progression-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.0-alpha - 2026-12-16
+
+### Ajouté
+
+- Les séries de la prochaine version de `tilttek/progression` dans la configuration : `schedule` (les jours de la
+  semaine que demande une série quotidienne), `catch_up` (le délai après la fin d'une unité pendant lequel un geste en
+  retard compte encore pour elle) et `pause_per_year` sous chaque série, et `shared_streaks.limit` (5).
+- `DbalStreakStore` garde les unités en pause, les excuses, les séries partagées et les rappels dans quatre nouvelles
+  tables (`tilttek_progression_streak_pause`, `tilttek_progression_streak_excuse`,
+  `tilttek_progression_shared_streak`, `tilttek_progression_streak_reminder`), que la prochaine migration de
+  l'application crée.
+- `tilttek:progression:remind`, à lancer une fois par heure, transmet `StreakInDanger` pour chaque membre dont l'heure
+  du rappel est venue ; `tilttek:progression:excuse` excuse une panne, retire une excuse ou les énumère.
+- `StreakStarted` et `StreakInDanger` sont transmis tels quels, comme `StreakBroken`.
+- Le module de vie privée exporte les pauses, les rappels et les séries partagées du membre, et les efface avec lui,
+  les séries partagées prenant fin aussi pour l'autre membre.
+
+### Sécurité
+
+- Exige `tilttek/progression` 0.4.0-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées.
 
 ## 0.3.0-alpha - 2026-12-15
 
