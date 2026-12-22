@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=c628969e237cb606c4af49a16523d4397e15488df61115596c84dfce8ecb30b5 -->
+<!-- phil-dev source-sha256=7c1992c5f19c6110d5efc5b9082e638ed7a7781fc4f448292dabdf173cd9881a -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,14 @@
 Tous les changements notables de `tilttek/progression-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.5.1-alpha - 2026-12-22
+
+### Sécurité
+
+- Refuse `twig/twig` avant la 3.32.1 quand il est installé : la version de sécurité de Twig du 2026-12-21 corrige les
+  avis sur les versions antérieures, qui ne sont plus acceptées. Les avis corrigés : `CVE-2026-156287` (élevé),
+  `CVE-2026-156288`, `CVE-2026-156285` et `CVE-2026-156286`.
 
 ## 0.5.0-alpha - 2026-12-18
 
