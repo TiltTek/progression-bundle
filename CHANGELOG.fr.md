@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=7c1992c5f19c6110d5efc5b9082e638ed7a7781fc4f448292dabdf173cd9881a -->
+<!-- phil-dev source-sha256=94c9baa08dfaa2579eb4608b33290bbcb8ae02df05da60f4e11f9e7bf8540e49 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,22 @@
 Tous les changements notables de `tilttek/progression-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.6.0-alpha - 2026-12-26
+
+### Modifié
+
+- Exige `tilttek/progression` 0.6.0-alpha, publiée en même temps que cette version, pour la méthode que gagne son
+  `StreakStore` ; les versions antérieures ne sont plus acceptées. Un magasin de l'application l'ajoute : voir
+  [Mise à niveau](doc/fr/upgrading.md).
+
+### Corrigé
+
+- `DbalStreakStore::markReminded()` note l'unité pour laquelle un rappel a été donné par un `UPDATE` conditionné par le
+  membre, la série et les minutes lues. `tilttek:progression:remind` ne réécrit plus un rappel coupé, mis à une autre
+  heure ou effacé pendant qu'elle s'exécute, même après l'effacement du membre.
+- Le message `streak.grace` a une forme pour aucun oubli restant, en anglais et en français : le traduire avec un
+  compte de 0 échouait. Le gabarit du bundle ne le dessine pas dans ce cas ; un gabarit de l'application le peut.
 
 ## 0.5.1-alpha - 2026-12-22
 
